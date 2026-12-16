@@ -7,7 +7,9 @@ require_relative './video'
 class Discord
   def post_video_updates(updates)
     webhook_url = URI.parse(ENV['DISCORD_WEBHOOK_URL'])
-    updates.each_slice(10) do |update_bundle|
+
+    updates.sort_by { |update| [update.hot_level * -1, update.after.cid] }
+           .each_slice(10) do |update_bundle|
       params = {
         username: 'Fanza Watcher',
         embeds: update_bundle.map do |update|

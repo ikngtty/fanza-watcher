@@ -13,7 +13,7 @@ class VideoDao
 
   def all
     @videos.get.map do |video|
-      JSON.parse(video.data.to_json, create_additions: true)
+      Video.json_create(JSON.parse(video.data.to_json))
     end
   end
 
@@ -21,7 +21,7 @@ class VideoDao
     object = @videos.doc(cid).get.data
     return nil if object.nil?
 
-    JSON.parse(object.to_json, create_additions: true)
+    Video.json_create(JSON.parse(object.to_json))
   end
 
   def add(video)

@@ -33,7 +33,6 @@ class Video
 
   def as_json(*)
     {
-      JSON.create_id => self.class.name,
       cid: cid,
       title: title,
       sales_info: sales_info,

@@ -35,7 +35,7 @@ class CLI < Thor
   def update
     updates = VideoDao.new.all.filter_map do |video|
       new_video = Fanza.new.fetch_video(video.cid)
-      sleep 1
+      sleep rand(2.0..4.0)
 
       unless new_video
         puts "failed to fetch #{video.cid}"
